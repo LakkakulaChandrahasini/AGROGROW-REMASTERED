@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Plant Growth Monitor – AQUAGROW</title>
+  <meta name="description" content="Monitor and track plant growth health over time.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">AQUA<span>GROW</span></div><div class="loader-bar"><div class="loader-bar-inner"></div></div></div>
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-brand-icon">🌱</div><div class="nav-brand-text">AQUA<span>GROW</span></div></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-i18n="navHome">Home</a><a href="dashboard.html" data-i18n="navDashboard">Dashboard</a>
+    <a href="data.html" data-i18n="navAnalytics">Analytics</a><a href="recommendations.html" data-i18n="navRecommendations">Recommendations</a>
+    <a href="prediction.html" data-i18n="navPrediction">Prediction</a><a href="crop_ai.html" data-i18n="navCropAI">AI Crop Detection</a>
+    <a href="research.html" data-i18n="navResearch">Research</a><a href="chatbot.html" data-i18n="navChatbot">Chatbot</a>
+  </div>
+  <select class="lang-select" id="langSelect"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+  <div class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="page-header"><h1 data-i18n="plantHealth">Plant Health Score</h1><p>Comprehensive plant health monitoring</p></div>
+
+<section class="section">
+  <div class="container" style="max-width:800px">
+    <!-- Plant Health Gauge -->
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="circular-progress" style="margin:0 auto;width:200px;height:200px">
+        <svg width="200" height="200"><circle class="bg" cx="100" cy="100" r="88" style="stroke-width:14"/><circle class="fg" cx="100" cy="100" r="88" style="stroke-width:14;stroke-dasharray:553;stroke-dashoffset:553"/></svg>
+        <div><div class="progress-value" id="healthScore" style="font-size:2.8rem">--</div><div class="progress-label" id="healthLabel" style="font-size:.9rem">Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- Factor Breakdown -->
+    <h3 style="font-family:var(--font-heading);font-size:1.2rem;font-weight:600;margin-bottom:16px;text-align:center">Health Factor Breakdown</h3>
+    <div class="dash-grid" id="factorCards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+
+    <!-- Scoring Guide -->
+    <div class="research-section" style="margin-top:48px">
+      <h2>Scoring Guide</h2>
+      <table class="data-table">
+        <thead><tr><th>Score Range</th><th>Category</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>90 – 100</td><td><span class="table-status safe">Excellent</span></td><td>Maintain current conditions</td></tr>
+          <tr><td>70 – 89</td><td><span class="table-status safe">Good</span></td><td>Minor adjustments recommended</td></tr>
+          <tr><td>50 – 69</td><td><span class="table-status warning">Moderate</span></td><td>Review recommendations page</td></tr>
+          <tr><td>Below 50</td><td><span class="table-status danger">Poor</span></td><td>Immediate action required</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-brand">AQUA<span>GROW</span></div><p data-i18n="footerText">AI-Powered Smart Agriculture & Water Quality Monitoring System</p><p style="margin-top:12px;opacity:.4">&copy; 2026 AQUAGROW</p></footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/plant_health.js"></script>
+<script>
+window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loading-screen').classList.add('hidden'); }, 1500); });
+window.addEventListener('scroll', function() { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+initI18n();
+loadSensorData().then(function() {
+  updatePlantHealthPage();
+  setInterval(function() { simulateSensors(); updatePlantHealthPage(); }, 5000);
+});
+
+function updatePlantHealthPage() {
+  var score = calculatePlantHealth();
+  var cat = getHealthCategory(score);
+  var el = document.getElementById('healthScore');
+  if (el) el.textContent = score;
+  var label = document.getElementById('healthLabel');
+  if (label) { label.textContent = cat.label; label.style.color = cat.color; }
+  // Update circular progress (r=88, circumference=553)
+  var fg = document.querySelector('.circular-progress .fg');
+  if (fg) { fg.style.strokeDashoffset = 553 - (score/100)*553; fg.style.stroke = cat.color; }
+
+  // Factor cards
+  var factors = [
+    { name:'pH Level', value:sensorData.ph, icon:'⚗️', status:getSensorStatus('ph',sensorData.ph) },
+    { name:'Temperature', value:sensorData.temperature+'°C', icon:'🌡️', status:getSensorStatus('temperature',sensorData.temperature) },
+    { name:'Dissolved O₂', value:sensorData.dissolved_oxygen+' mg/L', icon:'🫧', status:getSensorStatus('dissolved_oxygen',sensorData.dissolved_oxygen) },
+    { name:'Turbidity', value:sensorData.turbidity+' NTU', icon:'💧', status:getSensorStatus('turbidity',sensorData.turbidity) },
+    { name:'Soil Moisture', value:sensorData.soil_moisture+'%', icon:'🌱', status:getSensorStatus('soil_moisture',sensorData.soil_moisture) }
+  ];
+  var container = document.getElementById('factorCards');
+  if (container) {
+    container.innerHTML = factors.map(function(f) {
+      return '<div class="dash-card"><div class="dash-card-header"><span class="dash-card-label">'+f.name+'</span><span style="font-size:24px">'+f.icon+'</span></div><div class="dash-card-value" style="font-size:1.5rem">'+f.value+'</div><div class="dash-card-status status-'+f.status+'"><span class="dot"></span> '+f.status.charAt(0).toUpperCase()+f.status.slice(1)+'</div></div>';
+    }).join('');
+  }
+}
+</script>
+</body>
+</html>

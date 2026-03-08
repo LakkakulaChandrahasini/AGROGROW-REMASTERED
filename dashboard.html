@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Dashboard – AQUAGROW</title>
+  <meta name="description" content="Real-time sensor monitoring dashboard for water quality and plant health.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">AQUA<span>GROW</span></div><div class="loader-bar"><div class="loader-bar-inner"></div></div></div>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-brand-icon">🌱</div><div class="nav-brand-text">AQUA<span>GROW</span></div></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-i18n="navHome">Home</a>
+    <a href="dashboard.html" class="active" data-i18n="navDashboard">Dashboard</a>
+    <a href="data.html" data-i18n="navAnalytics">Analytics</a>
+    <a href="recommendations.html" data-i18n="navRecommendations">Recommendations</a>
+    <a href="prediction.html" data-i18n="navPrediction">Prediction</a>
+    <a href="crop_ai.html" data-i18n="navCropAI">AI Crop Detection</a>
+    <a href="research.html" data-i18n="navResearch">Research</a>
+    <a href="chatbot.html" data-i18n="navChatbot">Chatbot</a>
+  </div>
+  <select class="lang-select" id="langSelect"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+  <div class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-header">
+  <h1 data-i18n="dashTitle">Live Sensor Dashboard</h1>
+  <p data-i18n="dashSubtitle">Real-time environmental monitoring</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- System Health & Alerts -->
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:24px">
+      <div>
+        <span style="font-size:.85rem;font-weight:600;color:var(--text-muted);margin-right:8px" data-i18n="systemHealth">System Health</span>
+        <span class="system-health health-safe" id="systemHealthBadge"><span class="dot"></span> Safe</span>
+      </div>
+      <div style="margin-left:auto">
+        <button class="btn btn-primary btn-sm" id="demoBtn" onclick="startDemo()">▶ Start Demo</button>
+      </div>
+    </div>
+    <div id="alertsContainer"></div>
+
+    <!-- Weather Widget -->
+    <h3 style="font-family:var(--font-heading);font-size:1.2rem;font-weight:600;margin-bottom:16px" data-i18n="weatherTitle">Weather Conditions</h3>
+    <div class="weather-grid" style="margin-bottom:32px">
+      <div class="weather-card"><div class="weather-icon">🌡️</div><div class="weather-value" id="weatherTemp">26°C</div><div class="weather-label" data-i18n="wTemp">Temperature</div></div>
+      <div class="weather-card"><div class="weather-icon">💧</div><div class="weather-value" id="weatherHum">65%</div><div class="weather-label" data-i18n="wHumidity">Humidity</div></div>
+      <div class="weather-card"><div class="weather-icon">🌧️</div><div class="weather-value" id="weatherRain">30%</div><div class="weather-label" data-i18n="wRain">Rain Chance</div></div>
+      <div class="weather-card"><div class="weather-icon">💨</div><div class="weather-value" id="weatherWind">12 km/h</div><div class="weather-label" data-i18n="wWind">Wind Speed</div></div>
+    </div>
+
+    <!-- Sensor Cards -->
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-card-header"><span class="dash-card-label" data-i18n="dashPH">pH Level</span><div class="dash-card-icon" style="background:rgba(76,175,80,.1);color:#4caf50">⚗️</div></div>
+        <div class="dash-card-value" id="phValue">6.8</div>
+        <div class="dash-card-unit">Optimal: 6.5 – 8.5</div>
+        <div class="dash-card-status status-safe" id="phValueStatus"><span class="dot"></span> Safe</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><span class="dash-card-label" data-i18n="dashTemp">Temperature</span><div class="dash-card-icon" style="background:rgba(239,83,80,.1);color:#ef5350">🌡️</div></div>
+        <div class="dash-card-value" id="tempValue">26.0</div>
+        <div class="dash-card-unit">°C — Optimal: 18 – 30</div>
+        <div class="dash-card-status status-safe" id="tempValueStatus"><span class="dot"></span> Safe</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><span class="dash-card-label" data-i18n="dashTurb">Turbidity</span><div class="dash-card-icon" style="background:rgba(66,165,245,.1);color:#42a5f5">💧</div></div>
+        <div class="dash-card-value" id="turbValue">3.0</div>
+        <div class="dash-card-unit">NTU — Safe: &lt; 5</div>
+        <div class="dash-card-status status-safe" id="turbValueStatus"><span class="dot"></span> Safe</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><span class="dash-card-label" data-i18n="dashEC">Electrical Conductivity</span><div class="dash-card-icon" style="background:rgba(171,71,188,.1);color:#ab47bc">⚡</div></div>
+        <div class="dash-card-value" id="ecValue">1.20</div>
+        <div class="dash-card-unit">mS/cm — Safe: &lt; 2.5</div>
+        <div class="dash-card-status status-safe" id="ecValueStatus"><span class="dot"></span> Safe</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><span class="dash-card-label" data-i18n="dashDO">Dissolved Oxygen</span><div class="dash-card-icon" style="background:rgba(38,166,154,.1);color:#26a69a">🫧</div></div>
+        <div class="dash-card-value" id="doValue">7.5</div>
+        <div class="dash-card-unit">mg/L — Safe: &gt; 5</div>
+        <div class="dash-card-status status-safe" id="doValueStatus"><span class="dot"></span> Safe</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><span class="dash-card-label" data-i18n="dashSoil">Soil Moisture</span><div class="dash-card-icon" style="background:rgba(255,202,40,.12);color:#f9a825">🌱</div></div>
+        <div class="dash-card-value" id="soilValue">60</div>
+        <div class="dash-card-unit">% — Optimal: 30 – 80</div>
+        <div class="dash-card-status status-safe" id="soilValueStatus"><span class="dot"></span> Safe</div>
+      </div>
+    </div>
+
+    <!-- Plant Health Score -->
+    <div style="text-align:center;margin-top:48px">
+      <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;margin-bottom:24px" data-i18n="plantHealth">Plant Health Score</h3>
+      <div class="circular-progress" style="margin:0 auto">
+        <svg width="160" height="160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" cx="80" cy="80" r="70"/></svg>
+        <div><div class="progress-value" id="healthScore">85</div><div class="progress-label" id="healthLabel">Good</div></div>
+      </div>
+    </div>
+
+    <!-- Water Quality Comparison Table -->
+    <h3 style="font-family:var(--font-heading);font-size:1.2rem;font-weight:600;margin:48px 0 16px" data-i18n="compTitle">Water Quality Standards Comparison</h3>
+    <table class="data-table" id="compTable">
+      <thead><tr><th data-i18n="colParameter">Parameter</th><th data-i18n="colCurrent">Current Value</th><th data-i18n="colSafeRange">Safe Range</th><th data-i18n="colStatus">Status</th></tr></thead>
+      <tbody id="compBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand">AQUA<span>GROW</span></div>
+  <p data-i18n="footerText">AI-Powered Smart Agriculture & Water Quality Monitoring System</p>
+  <p style="margin-top:12px;opacity:.4">&copy; 2026 AQUAGROW</p>
+</footer>
+
+<div class="demo-overlay" id="demoOverlay"><div class="demo-slide" id="demoSlideContent"></div></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/plant_health.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/demo_mode.js"></script>
+<script>
+window.addEventListener('load', function() {
+  setTimeout(function() { document.getElementById('loading-screen').classList.add('hidden'); }, 1800);
+});
+window.addEventListener('scroll', function() { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+initI18n();
+
+startSensorSimulation(5000);
+
+// Update comparison table
+setInterval(updateCompTable, 5000);
+function updateCompTable() {
+  var rows = [
+    { name:'pH Level', key:'ph', range:'6.5 – 8.5' },
+    { name:'Temperature', key:'temperature', range:'18 – 30 °C' },
+    { name:'Turbidity', key:'turbidity', range:'< 5 NTU' },
+    { name:'EC', key:'ec', range:'< 2.5 mS/cm' },
+    { name:'Dissolved Oxygen', key:'dissolved_oxygen', range:'> 5 mg/L' },
+    { name:'Soil Moisture', key:'soil_moisture', range:'30 – 80 %' }
+  ];
+  var body = document.getElementById('compBody');
+  if (!body) return;
+  body.innerHTML = rows.map(function(r) {
+    var val = sensorData[r.key] || 0;
+    var st = getSensorStatus(r.key, val);
+    return '<tr><td>'+r.name+'</td><td><strong>'+val+'</strong></td><td>'+r.range+'</td><td><span class="table-status '+st+'">'+st.toUpperCase()+'</span></td></tr>';
+  }).join('');
+}
+setTimeout(function() { updatePlantHealth(); updateWeather(); updateCompTable(); }, 2000);
+initDemoMode();
+</script>
+</body>
+</html>

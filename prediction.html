@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Water Quality Prediction – AQUAGROW</title>
+  <meta name="description" content="AI-powered 24-hour water quality prediction and forecast.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">AQUA<span>GROW</span></div><div class="loader-bar"><div class="loader-bar-inner"></div></div></div>
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-brand-icon">🌱</div><div class="nav-brand-text">AQUA<span>GROW</span></div></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-i18n="navHome">Home</a><a href="dashboard.html" data-i18n="navDashboard">Dashboard</a>
+    <a href="data.html" data-i18n="navAnalytics">Analytics</a><a href="recommendations.html" data-i18n="navRecommendations">Recommendations</a>
+    <a href="prediction.html" class="active" data-i18n="navPrediction">Prediction</a><a href="crop_ai.html" data-i18n="navCropAI">AI Crop Detection</a>
+    <a href="research.html" data-i18n="navResearch">Research</a><a href="chatbot.html" data-i18n="navChatbot">Chatbot</a>
+  </div>
+  <select class="lang-select" id="langSelect"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+  <div class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="page-header"><h1 data-i18n="predTitle">Water Quality Prediction</h1><p data-i18n="predSubtitle">AI-powered 24-hour forecast</p></div>
+
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="ai-badge">🤖 <span data-i18n="aiPredLabel">AI Prediction</span></div>
+    </div>
+    <div class="prediction-cards" id="predCards"></div>
+    <div class="charts-grid">
+      <div class="chart-container"><h3>pH Prediction</h3><canvas id="pred_ph_chart"></canvas></div>
+      <div class="chart-container"><h3>Temperature Prediction</h3><canvas id="pred_temperature_chart"></canvas></div>
+      <div class="chart-container"><h3>Turbidity Prediction</h3><canvas id="pred_turbidity_chart"></canvas></div>
+      <div class="chart-container"><h3>EC Prediction</h3><canvas id="pred_ec_chart"></canvas></div>
+      <div class="chart-container"><h3>Dissolved O₂ Prediction</h3><canvas id="pred_dissolved_oxygen_chart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-brand">AQUA<span>GROW</span></div><p data-i18n="footerText">AI-Powered Smart Agriculture & Water Quality Monitoring System</p><p style="margin-top:12px;opacity:.4">&copy; 2026 AQUAGROW</p></footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/prediction.js"></script>
+<script>
+window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loading-screen').classList.add('hidden'); }, 1500); });
+window.addEventListener('scroll', function() { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+initI18n();
+loadSensorData().then(function() {
+  // Build some history for prediction
+  for (var i = 0; i < 8; i++) simulateSensors();
+  renderPredictions();
+});
+</script>
+</body>
+</html>

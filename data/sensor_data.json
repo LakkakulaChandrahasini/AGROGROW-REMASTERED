@@ -1,0 +1,12 @@
+{
+  "ph": 6.8,
+  "temperature": 26,
+  "turbidity": 3,
+  "ec": 1.2,
+  "dissolved_oxygen": 7.5,
+  "soil_moisture": 60,
+  "humidity": 65,
+  "wind_speed": 12,
+  "rain_chance": 30,
+  "timestamp": "latest"
+}

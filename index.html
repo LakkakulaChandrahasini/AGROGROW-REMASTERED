@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>AQUAGROW – AI Smart Agriculture & Water Quality Monitoring</title>
+  <meta name="description" content="AQUAGROW: AI-powered smart agriculture and water quality monitoring system. Real-time IoT sensor data, crop disease detection, and intelligent farming recommendations.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loader-logo">AQUA<span>GROW</span></div>
+  <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-brand-icon">🌱</div>
+    <div class="nav-brand-text">AQUA<span>GROW</span></div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active" data-i18n="navHome">Home</a>
+    <a href="dashboard.html" data-i18n="navDashboard">Dashboard</a>
+    <a href="data.html" data-i18n="navAnalytics">Analytics</a>
+    <a href="recommendations.html" data-i18n="navRecommendations">Recommendations</a>
+    <a href="prediction.html" data-i18n="navPrediction">Prediction</a>
+    <a href="crop_ai.html" data-i18n="navCropAI">AI Crop Detection</a>
+    <a href="research.html" data-i18n="navResearch">Research</a>
+    <a href="chatbot.html" data-i18n="navChatbot">Chatbot</a>
+  </div>
+  <select class="lang-select" id="langSelect">
+    <option value="en">English</option>
+    <option value="ta">தமிழ்</option>
+    <option value="hi">हिन्दी</option>
+    <option value="te">తెలుగు</option>
+  </select>
+  <div class="nav-hamburger" id="navHamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> <span data-i18n="heroBadge">AI-Powered Agriculture</span></div>
+    <h1><span data-i18n="heroTitle1">AQUAGROW</span><br><span class="gradient-text" data-i18n="heroTitle2">Smart Agriculture Monitoring</span></h1>
+    <p data-i18n="heroSubtitle">Harnessing AI & IoT to empower farmers with real-time water quality monitoring, crop health analysis, and intelligent farming recommendations.</p>
+    <div class="hero-buttons">
+      <a href="dashboard.html" class="btn btn-primary" data-i18n="heroBtn1">Open Dashboard</a>
+      <a href="#about" class="btn btn-secondary" data-i18n="heroBtn2">Learn More</a>
+      <button class="btn btn-secondary" id="demoBtn" onclick="startDemo()">▶ Start Demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section-title fade-up" data-i18n="aboutTitle">About The Project</h2>
+    <p class="section-subtitle fade-up" data-i18n="aboutSubtitle">How AQUAGROW helps farmers</p>
+    <div style="max-width:800px;margin:0 auto;text-align:center" class="fade-up">
+      <p style="font-size:1.05rem;line-height:1.8;color:var(--text-secondary)" data-i18n="aboutText">AQUAGROW integrates IoT sensors and artificial intelligence to monitor water quality parameters in real-time. The system provides actionable insights to help farmers optimize irrigation, detect crop diseases early, and make data-driven farming decisions — all through an intuitive, mobile-friendly dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="section" style="background:var(--gray-50)">
+  <div class="container">
+    <h2 class="section-title fade-up" data-i18n="featTitle">Key Features</h2>
+    <p class="section-subtitle fade-up" data-i18n="featSubtitle">Advanced tools for modern farming</p>
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <div class="feature-icon blue">💧</div>
+        <h3 data-i18n="feat1Title">Real-time Water Monitoring</h3>
+        <p data-i18n="feat1Desc">Continuous tracking of pH, temperature, turbidity, EC, and dissolved oxygen levels.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon green">🌿</div>
+        <h3 data-i18n="feat2Title">AI Crop Disease Detection</h3>
+        <p data-i18n="feat2Desc">Upload leaf images for instant plant health analysis using AI algorithms.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon teal">📊</div>
+        <h3 data-i18n="feat3Title">Water Quality Prediction</h3>
+        <p data-i18n="feat3Desc">24-hour predictive analytics using historical trend data and ML models.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon amber">🚿</div>
+        <h3 data-i18n="feat4Title">Smart Irrigation Advice</h3>
+        <p data-i18n="feat4Desc">Intelligent recommendations based on real-time soil moisture and weather data.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon purple">🎙️</div>
+        <h3 data-i18n="feat5Title">Farmer Voice Assistant</h3>
+        <p data-i18n="feat5Desc">Hands-free voice interface using Web Speech API for quick farm queries.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon red">❤️</div>
+        <h3 data-i18n="feat6Title">Plant Health Scoring</h3>
+        <p data-i18n="feat6Desc">Composite health score from 0-100 based on all environmental parameters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact Section -->
+<section class="section section-dark">
+  <div class="container">
+    <h2 class="section-title fade-up" data-i18n="impactTitle">Impact & Results</h2>
+    <p class="section-subtitle fade-up" data-i18n="impactSubtitle">Making agriculture sustainable</p>
+    <div class="impact-grid">
+      <div class="impact-item fade-up"><div class="impact-number" data-count="35">0%</div><div class="impact-label" data-i18n="impact1">Water Saved</div></div>
+      <div class="impact-item fade-up"><div class="impact-number" data-count="25">0%</div><div class="impact-label" data-i18n="impact2">Yield Improvement</div></div>
+      <div class="impact-item fade-up"><div class="impact-number" data-count="40">0%</div><div class="impact-label" data-i18n="impact3">Fertilizer Waste Reduced</div></div>
+      <div class="impact-item fade-up"><div class="impact-number" data-count="60">0%</div><div class="impact-label" data-i18n="impact4">Energy Efficiency</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-brand">AQUA<span>GROW</span></div>
+  <p data-i18n="footerText">AI-Powered Smart Agriculture & Water Quality Monitoring System</p>
+  <p data-i18n="footerCredit">Built for National Science Exhibition</p>
+  <p style="margin-top:16px;opacity:.4">&copy; 2026 AQUAGROW. All rights reserved.</p>
+</footer>
+
+<!-- Demo Overlay -->
+<div class="demo-overlay" id="demoOverlay">
+  <div class="demo-slide" id="demoSlideContent"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/demo_mode.js"></script>
+<script>
+// Loading screen
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('loading-screen').classList.add('hidden');
+  }, 2000);
+});
+
+// Navbar scroll
+window.addEventListener('scroll', function() {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hero particles
+(function() {
+  var container = document.getElementById('heroParticles');
+  for (var i = 0; i < 20; i++) {
+    var p = document.createElement('div');
+    p.className = 'hero-particle';
+    var size = Math.random() * 6 + 2;
+    p.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*5+'s;animation-duration:'+(5+Math.random()*5)+'s';
+    container.appendChild(p);
+  }
+})();
+
+// Scroll animations
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up,.fade-in').forEach(function(el) { observer.observe(el); });
+
+// Animated counters
+var counterObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (!e.isIntersecting) return;
+    var el = e.target;
+    var target = parseInt(el.getAttribute('data-count'));
+    var current = 0;
+    var step = target / 40;
+    var timer = setInterval(function() {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.round(current) + '%';
+    }, 40);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(function(el) { counterObserver.observe(el); });
+
+// i18n init
+initI18n();
+initDemoMode();
+</script>
+</body>
+</html>

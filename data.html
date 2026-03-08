@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Data Analytics – AQUAGROW</title>
+  <meta name="description" content="Historical sensor data analytics and trend analysis.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="loading-screen"><div class="loader-logo">AQUA<span>GROW</span></div><div class="loader-bar"><div class="loader-bar-inner"></div></div></div>
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand"><div class="nav-brand-icon">🌱</div><div class="nav-brand-text">AQUA<span>GROW</span></div></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-i18n="navHome">Home</a><a href="dashboard.html" data-i18n="navDashboard">Dashboard</a>
+    <a href="data.html" class="active" data-i18n="navAnalytics">Analytics</a><a href="recommendations.html" data-i18n="navRecommendations">Recommendations</a>
+    <a href="prediction.html" data-i18n="navPrediction">Prediction</a><a href="crop_ai.html" data-i18n="navCropAI">AI Crop Detection</a>
+    <a href="research.html" data-i18n="navResearch">Research</a><a href="chatbot.html" data-i18n="navChatbot">Chatbot</a>
+  </div>
+  <select class="lang-select" id="langSelect"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+  <div class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="page-header"><h1 data-i18n="analyticsTitle">Data Analytics</h1><p data-i18n="analyticsSubtitle">Historical sensor trend analysis</p></div>
+
+<section class="section">
+  <div class="container">
+    <div class="charts-grid">
+      <div class="chart-container fade-up"><h3>pH Level Trend</h3><canvas id="phChart"></canvas></div>
+      <div class="chart-container fade-up"><h3>Temperature Trend</h3><canvas id="tempChart"></canvas></div>
+      <div class="chart-container fade-up"><h3>Turbidity Trend</h3><canvas id="turbChart"></canvas></div>
+      <div class="chart-container fade-up"><h3>Electrical Conductivity Trend</h3><canvas id="ecChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-brand">AQUA<span>GROW</span></div><p data-i18n="footerText">AI-Powered Smart Agriculture & Water Quality Monitoring System</p><p style="margin-top:12px;opacity:.4">&copy; 2026 AQUAGROW</p></footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/charts.js"></script>
+<script>
+window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loading-screen').classList.add('hidden'); }, 1500); });
+window.addEventListener('scroll', function() { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+var observer = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+initI18n();
+initAnalyticsCharts();
+</script>
+</body>
+</html>
